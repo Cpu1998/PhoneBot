@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoneBot 控制面板</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, 'Microsoft YaHei', sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #16213e;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #0f3460;
+        }
+        .header h1 { font-size: 18px; font-weight: 600; }
+        .status-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: #4caf50;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .status-dot.offline { background: #f44336; }
+
+        .main {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 视频区域 */
+        .video-panel {
+            flex: 1;
+            min-width: 0;
+        }
+        .video-container {
+            position: relative;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            cursor: crosshair;
+        }
+        .video-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .video-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+        }
+        .coord-display {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(0,0,0,0.7);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: monospace;
+            pointer-events: none;
+        }
+        .tap-indicator {
+            position: absolute;
+            width: 30px; height: 30px;
+            border: 2px solid #4caf50;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            animation: tap-fade 0.6s ease-out forwards;
+        }
+        @keyframes tap-fade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+        }
+        .swipe-line {
+            position: absolute;
+            border-top: 2px solid #2196f3;
+            pointer-events: none;
+            animation: swipe-fade 1s ease-out forwards;
+        }
+        @keyframes swipe-fade {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* 控制面板 */
+        .control-panel {
+            width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .panel-card {
+            background: #16213e;
+            border-radius: 8px;
+            padding: 14px;
+            border: 1px solid #0f3460;
+        }
+        .panel-card h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #a0a0c0;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 6px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:last-child { margin-bottom: 0; }
+        .btn-primary { background: #0f3460; color: #fff; }
+        .btn-primary:hover { background: #1a4a8a; }
+        .btn-danger { background: #5c1a1a; color: #f88; }
+        .btn-danger:hover { background: #7a2020; }
+        .btn-success { background: #1a5c2a; color: #8f8; }
+        .btn-success:hover { background: #207a33; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* 操作模式选择 */
+        .mode-selector {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 8px 4px;
+            border: 1px solid #0f3460;
+            background: transparent;
+            color: #aaa;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .mode-btn.active {
+            background: #0f3460;
+            color: #fff;
+            border-color: #1a4a8a;
+        }
+
+        /* 滑动指示 */
+        .swipe-info {
+            display: none;
+            background: rgba(33, 150, 243, 0.15);
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 8px;
+            text-align: center;
+        }
+        .swipe-info.active { display: block; }
+
+        /* 标定面板 */
+        .calib-step {
+            padding: 8px;
+            background: rgba(255,193,7,0.1);
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        /* 状态栏 */
+        .status-bar {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .main {
+                flex-direction: column;
+            }
+            .control-panel {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 PhoneBot 控制面板</h1>
+        <span>
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">连接中...</span>
+        </span>
+    </div>
+
+    <div class="main">
+        <!-- 视频区域 -->
+        <div class="video-panel">
+            <div class="video-container" id="videoContainer">
+                <img id="videoStream" src="/video" alt="手机屏幕" />
+                <div class="video-overlay" id="videoOverlay"></div>
+                <div class="coord-display" id="coordDisplay">--</div>
+            </div>
+            <div class="status-bar">
+                <span>位置: <span id="posDisplay">--</span></span>
+                <span>标定: <span id="calibDisplay">未标定</span></span>
+            </div>
+        </div>
+
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <!-- 操作模式 -->
+            <div class="panel-card">
+                <h3>操作模式</h3>
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="tap" onclick="setMode('tap')">点击</button>
+                    <button class="mode-btn" data-mode="swipe" onclick="setMode('swipe')">滑动</button>
+                    <button class="mode-btn" data-mode="long_press" onclick="setMode('long_press')">长按</button>
+                    <button class="mode-btn" data-mode="move" onclick="setMode('move')">移动</button>
+                </div>
+                <div class="swipe-info" id="swipeInfo">
+                    点击画面设置起点，再点击设置终点
+                </div>
+            </div>
+
+            <!-- 快捷操作 -->
+            <div class="panel-card">
+                <h3>快捷操作</h3>
+                <button class="btn btn-primary" onclick="apiPost('/api/home')">🏠 归零</button>
+                <button class="btn btn-primary" onclick="apiPost('/api/test/sweep')">📐 测试扫描</button>
+                <button class="btn btn-primary" onclick="apiPost('/api/test/tap_grid')">🔵 点击网格测试</button>
+            </div>
+
+            <!-- 标定 -->
+            <div class="panel-card">
+                <h3>坐标标定</h3>
+                <button class="btn btn-success" id="btnCalibrate" onclick="startCalibration()">🎯 开始标定</button>
+                <div class="calib-step" id="calibStep" style="display:none"></div>
+            </div>
+
+            <!-- 方向键 -->
+            <div class="panel-card">
+                <h3>方向控制 (10mm/步)</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px; max-width:150px; margin:0 auto;">
+                    <div></div>
+                    <button class="btn btn-primary" onclick="nudge(0,-10)">↑</button>
+                    <div></div>
+                    <button class="btn btn-primary" onclick="nudge(-10,0)">←</button>
+                    <button class="btn btn-primary" onclick="tapCenter()">●</button>
+                    <button class="btn btn-primary" onclick="nudge(10,0)">→</button>
+                    <div></div>
+                    <button class="btn btn-primary" onclick="nudge(0,10)">↓</button>
+                    <div></div>
+                </div>
+            </div>
+
+            <!-- 危险操作 -->
+            <div class="panel-card">
+                <h3>调试</h3>
+                <button class="btn btn-primary" onclick="apiPost('/api/snapshot', {})">📸 截图</button>
+                <button class="btn btn-danger" onclick="apiPost('/api/home')">⚠️ 紧急归零</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== 状态 =====
+        let currentMode = 'tap';
+        let swipeStart = null;
+        let busy = false;
+
+        // ===== 模式切换 =====
+        function setMode(mode) {
+            currentMode = mode;
+            swipeStart = null;
+            document.querySelectorAll('.mode-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.mode === mode);
+            });
+            const swipeInfo = document.getElementById('swipeInfo');
+            swipeInfo.classList.toggle('active', mode === 'swipe');
+        }
+
+        // ===== 视频交互 =====
+        const videoContainer = document.getElementById('videoContainer');
+        const videoStream = document.getElementById('videoStream');
+        const coordDisplay = document.getElementById('coordDisplay');
+        const videoOverlay = document.getElementById('videoOverlay');
+
+        videoContainer.addEventListener('click', async (e) => {
+            if (busy) return;
+            const rect = videoStream.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width;
+            const ny = (e.clientY - rect.top) / rect.height;
+
+            // 检查是否在图片范围内
+            if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return;
+
+            coordDisplay.textContent = `${Math.round(nx * 100)}%, ${Math.round(ny * 100)}%`;
+
+            if (currentMode === 'tap') {
+                showTapIndicator(e.clientX - rect.left, e.clientY - rect.top);
+                await apiPost('/api/tap', { nx, ny });
+            } else if (currentMode === 'long_press') {
+                showTapIndicator(e.clientX - rect.left, e.clientY - rect.top);
+                await apiPost('/api/long_press', { nx, ny, duration: 0.8 });
+            } else if (currentMode === 'move') {
+                await apiPost('/api/move', { nx, ny });
+            } else if (currentMode === 'swipe') {
+                if (!swipeStart) {
+                    swipeStart = { nx, ny, px: e.clientX - rect.left, py: e.clientY - rect.top };
+                    document.getElementById('swipeInfo').textContent = '起点已设置，点击终点完成滑动';
+                } else {
+                    showSwipeLine(swipeStart.px, swipeStart.py, e.clientX - rect.left, e.clientY - rect.top);
+                    await apiPost('/api/swipe', {
+                        nx1: swipeStart.nx, ny1: swipeStart.ny,
+                        nx2: nx, ny2: ny
+                    });
+                    swipeStart = null;
+                    document.getElementById('swipeInfo').textContent = '点击画面设置起点，再点击设置终点';
+                }
+            }
+        });
+
+        // 显示坐标
+        videoContainer.addEventListener('mousemove', (e) => {
+            const rect = videoStream.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width;
+            const ny = (e.clientY - rect.top) / rect.height;
+            coordDisplay.textContent = `${Math.round(nx * 100)}%, ${Math.round(ny * 100)}%`;
+        });
+
+        // ===== 视觉反馈 =====
+        function showTapIndicator(x, y) {
+            const el = document.createElement('div');
+            el.className = 'tap-indicator';
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            videoOverlay.appendChild(el);
+            setTimeout(() => el.remove(), 700);
+        }
+
+        function showSwipeLine(x1, y1, x2, y2) {
+            const el = document.createElement('div');
+            el.className = 'swipe-line';
+            const len = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+            const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+            el.style.width = len + 'px';
+            el.style.left = x1 + 'px';
+            el.style.top = y1 + 'px';
+            el.style.transformOrigin = '0 0';
+            el.style.transform = `rotate(${angle}deg)`;
+            videoOverlay.appendChild(el);
+            setTimeout(() => el.remove(), 1100);
+        }
+
+        // ===== API 调用 =====
+        async function apiPost(url, data = {}) {
+            if (busy && url !== '/api/home') return;
+            busy = true;
+            try {
+                const resp = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await resp.json();
+                if (result.ok) {
+                    updatePosition(result);
+                } else {
+                    console.error('API Error:', result.error);
+                }
+            } catch (err) {
+                console.error('Request failed:', err);
+                document.getElementById('statusDot').classList.add('offline');
+                document.getElementById('statusText').textContent = '连接失败';
+            }
+            busy = false;
+        }
+
+        function updatePosition(data) {
+            if (data.x_mm !== undefined) {
+                document.getElementById('posDisplay').textContent = `${data.x_mm}, ${data.y_mm} mm`;
+            }
+        }
+
+        // ===== 方向微调 =====
+        async function nudge(dx, dy) {
+            // 获取当前位置
+            const resp = await fetch('/api/status');
+            const status = await resp.json();
+            const pos = status.position;
+            await apiPost('/api/move', { x_mm: pos.x + dx, y_mm: pos.y + dy });
+        }
+
+        // 点击当前位置
+        async function tapCenter() {
+            const resp = await fetch('/api/status');
+            const status = await resp.json();
+            const pos = status.position;
+            await apiPost('/api/tap', { x_mm: pos.x, y_mm: pos.y });
+        }
+
+        // ===== 标定 =====
+        let calibStep = 0;
+
+        async function startCalibration() {
+            const resp = await fetch('/api/calibrate/start', { method: 'POST' });
+            const data = await resp.json();
+            calibStep = 1;
+            showCalibStep('标定开始。正在移动到左上角...');
+            await apiPost('/api/calibrate/move/1');
+            showCalibStep('触手已到达左上角标定点。\n请在视频画面上点击触手所在的位置。');
+        }
+
+        // 标定模式下的视频点击
+        const origClick = videoContainer.onclick;
+
+        function showCalibStep(msg) {
+            const el = document.getElementById('calibStep');
+            el.style.display = 'block';
+            el.textContent = msg;
+        }
+
+        // ===== 状态轮询 =====
+        async function pollStatus() {
+            try {
+                const resp = await fetch('/api/status');
+                const data = await resp.json();
+                document.getElementById('statusDot').classList.remove('offline');
+                document.getElementById('statusText').textContent = '已连接';
+                document.getElementById('posDisplay').textContent = `${data.position.x}, ${data.position.y} mm`;
+                document.getElementById('calibDisplay').textContent =
+                    data.calibration.calibrated ? '已标定 ✅' : '未标定';
+            } catch {
+                document.getElementById('statusDot').classList.add('offline');
+                document.getElementById('statusText').textContent = '连接失败';
+            }
+        }
+
+        setInterval(pollStatus, 3000);
+        pollStatus();
+    </script>
+</body>
+</html>

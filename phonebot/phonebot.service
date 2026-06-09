@@ -1,0 +1,14 @@
+[Unit]
+Description=PhoneBot Server
+After=network.target
+
+[Service]
+Type=simple
+User=phonebot
+WorkingDirectory=/home/phonebot/phonebot
+ExecStart=/home/phonebot/phonebot/venv/bin/python app.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
