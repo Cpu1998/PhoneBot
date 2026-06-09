@@ -1,0 +1,254 @@
+solid phonebot
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 0.0000 0.0000 0.0000
+      vertex 0.0000 15.0000 0.0000
+      vertex 50.0000 15.0000 0.0000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 0.0000 0.0000 0.0000
+      vertex 50.0000 15.0000 0.0000
+      vertex 50.0000 0.0000 0.0000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 0.0000 0.0000 4.0000
+      vertex 50.0000 0.0000 4.0000
+      vertex 50.0000 15.0000 4.0000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 0.0000 0.0000 4.0000
+      vertex 50.0000 15.0000 4.0000
+      vertex 0.0000 15.0000 4.0000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 0.0000 0.0000 0.0000
+      vertex 50.0000 0.0000 0.0000
+      vertex 50.0000 0.0000 4.0000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 0.0000 0.0000 0.0000
+      vertex 50.0000 0.0000 4.0000
+      vertex 0.0000 0.0000 4.0000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 50.0000 15.0000 0.0000
+      vertex 0.0000 15.0000 0.0000
+      vertex 0.0000 15.0000 4.0000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 50.0000 15.0000 0.0000
+      vertex 0.0000 15.0000 4.0000
+      vertex 50.0000 15.0000 4.0000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 0.0000 0.0000 0.0000
+      vertex 0.0000 0.0000 4.0000
+      vertex 0.0000 15.0000 4.0000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 0.0000 0.0000 0.0000
+      vertex 0.0000 15.0000 4.0000
+      vertex 0.0000 15.0000 0.0000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 50.0000 0.0000 0.0000
+      vertex 50.0000 15.0000 0.0000
+      vertex 50.0000 15.0000 4.0000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 50.0000 0.0000 0.0000
+      vertex 50.0000 15.0000 4.0000
+      vertex 50.0000 0.0000 4.0000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 42.0000 0.0000 0.0000
+      vertex 42.0000 8.0000 0.0000
+      vertex 50.0000 8.0000 0.0000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 42.0000 0.0000 0.0000
+      vertex 50.0000 8.0000 0.0000
+      vertex 50.0000 0.0000 0.0000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 42.0000 0.0000 15.0000
+      vertex 50.0000 0.0000 15.0000
+      vertex 50.0000 8.0000 15.0000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 42.0000 0.0000 15.0000
+      vertex 50.0000 8.0000 15.0000
+      vertex 42.0000 8.0000 15.0000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 42.0000 0.0000 0.0000
+      vertex 50.0000 0.0000 0.0000
+      vertex 50.0000 0.0000 15.0000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 42.0000 0.0000 0.0000
+      vertex 50.0000 0.0000 15.0000
+      vertex 42.0000 0.0000 15.0000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 50.0000 8.0000 0.0000
+      vertex 42.0000 8.0000 0.0000
+      vertex 42.0000 8.0000 15.0000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 50.0000 8.0000 0.0000
+      vertex 42.0000 8.0000 15.0000
+      vertex 50.0000 8.0000 15.0000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 42.0000 0.0000 0.0000
+      vertex 42.0000 0.0000 15.0000
+      vertex 42.0000 8.0000 15.0000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 42.0000 0.0000 0.0000
+      vertex 42.0000 8.0000 15.0000
+      vertex 42.0000 8.0000 0.0000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 50.0000 0.0000 0.0000
+      vertex 50.0000 8.0000 0.0000
+      vertex 50.0000 8.0000 15.0000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 50.0000 0.0000 0.0000
+      vertex 50.0000 8.0000 15.0000
+      vertex 50.0000 0.0000 15.0000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 39.0000 0.0000 4.0000
+      vertex 39.0000 8.0000 4.0000
+      vertex 42.0000 8.0000 4.0000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 39.0000 0.0000 4.0000
+      vertex 42.0000 8.0000 4.0000
+      vertex 42.0000 0.0000 4.0000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 39.0000 0.0000 12.0000
+      vertex 42.0000 0.0000 12.0000
+      vertex 42.0000 8.0000 12.0000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 39.0000 0.0000 12.0000
+      vertex 42.0000 8.0000 12.0000
+      vertex 39.0000 8.0000 12.0000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 39.0000 0.0000 4.0000
+      vertex 42.0000 0.0000 4.0000
+      vertex 42.0000 0.0000 12.0000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 39.0000 0.0000 4.0000
+      vertex 42.0000 0.0000 12.0000
+      vertex 39.0000 0.0000 12.0000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 42.0000 8.0000 4.0000
+      vertex 39.0000 8.0000 4.0000
+      vertex 39.0000 8.0000 12.0000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 42.0000 8.0000 4.0000
+      vertex 39.0000 8.0000 12.0000
+      vertex 42.0000 8.0000 12.0000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 39.0000 0.0000 4.0000
+      vertex 39.0000 0.0000 12.0000
+      vertex 39.0000 8.0000 12.0000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 39.0000 0.0000 4.0000
+      vertex 39.0000 8.0000 12.0000
+      vertex 39.0000 8.0000 4.0000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 42.0000 0.0000 4.0000
+      vertex 42.0000 8.0000 4.0000
+      vertex 42.0000 8.0000 12.0000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 42.0000 0.0000 4.0000
+      vertex 42.0000 8.0000 12.0000
+      vertex 42.0000 0.0000 12.0000
+    endloop
+  endfacet
+endsolid phonebot

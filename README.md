@@ -76,3 +76,7 @@ python app.py
 | 前端 | HTML + JavaScript (原生) |
 | 内网穿透 | ZeroTier |
 | 机械结构 | CoreXY 皮带驱动 |
+
+> **STL 文件说明**: `stl/` 目录包含 Python 脚本生成的简化 STL 模型（可直接切片打印）。如需精确模型，请安装 [OpenSCAD](https://openscad.org/) 后从 `openscad/*.scad` 文件导出。
+> 
+> 生成命令: `python3 openscad/generate_stl.py`
